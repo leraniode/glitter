@@ -38,7 +38,6 @@ func (o CSSOptions) withDefaults() CSSOptions {
 }
 
 // cssName turns a tone name into a safe CSS custom-property suffix.
-// "lera.petal" → "lera-petal", "ink" → "ink".
 func cssName(name string) string {
 	name = strings.ToLower(name)
 	name = strings.ReplaceAll(name, " ", "-")
@@ -60,11 +59,6 @@ func formatColour(t tone.Tone, format string) string {
 }
 
 // CSSVariables renders tones as a CSS custom-properties block.
-//
-//	:root {
-//	  --lera: #f24986;
-//	  --niode: #9049fb;
-//	}
 func CSSVariables(tones []tone.Tone, opts CSSOptions) string {
 	opts = opts.withDefaults()
 	var b strings.Builder
@@ -106,11 +100,6 @@ func CSSVariablesFlat(tones []tone.Tone, opts CSSOptions) string {
 }
 
 // SCSSMap renders tones as an SCSS map.
-//
-//	$leraniode: (
-//	  "lera": #f24986,
-//	  "niode": #9049fb,
-//	);
 func SCSSMap(tones []tone.Tone, mapName string, opts CSSOptions) string {
 	opts = opts.withDefaults()
 	if mapName == "" {
@@ -141,9 +130,6 @@ func SCSSMap(tones []tone.Tone, mapName string, opts CSSOptions) string {
 
 // TailwindTheme renders a Tailwind CSS v3/v4 theme color fragment
 // suitable for pasting into tailwind.config or @theme.
-//
-//	--color-lera: #f24986;
-//	--color-niode: #9049fb;
 func TailwindTheme(tones []tone.Tone, opts CSSOptions) string {
 	opts = opts.withDefaults()
 	if opts.Prefix == "--" {

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/leraniode/wondertone/duet"
 	"github.com/leraniode/wondertone/tone"
 )
 
@@ -136,4 +137,47 @@ func TailwindTheme(tones []tone.Tone, opts CSSOptions) string {
 		opts.Prefix = "--color-"
 	}
 	return CSSVariablesFlat(tones, opts)
+}
+
+// CSSDuets renders one CSS rule per duet, each declaring the lead and trail
+// as custom properties.
+//
+// Selector is a format with one %s for the duet's name. Default:
+// `:root[data-duet="%s"]`. Prefix defaults to "--duet-", giving
+// --duet-lead and --duet-trail. Unnamed duets are skipped.
+//
+//	:root[data-duet="tide"] {
+//	  --duet-lead: oklch(0.64 0.106 190);
+//	  --duet-trail: oklch(0.64 0.125 228);
+//	}
+func CSSDuets(duets []duet.Duet, opts CSSOptions) string {
+	sel := opts.Selector
+	if sel == "" {
+		sel = `:root[data-duet="%s"]`
+	}
+	opts = opts.withDefaults()
+	if opts.Prefix == "--" {
+		opts.Prefix = "--duet-"
+	}
+	var b strings.Builder
+	for _, d := range duets {
+		if d.Name() == "" {
+			continue
+		}
+		b.WriteString(fmt.Sprintf(sel, cssName(d.Name())))
+		b.WriteString(" {\n")
+		for _, half := range []struct {
+			role string
+			t    tone.Tone
+		}{{"lead", d.Lead()}, {"trail", d.Trail()}} {
+			b.WriteString(opts.Indent)
+			b.WriteString(opts.Prefix)
+			b.WriteString(half.role)
+			b.WriteString(": ")
+			b.WriteString(formatColour(half.t, opts.Format))
+			b.WriteString(";\n")
+		}
+		b.WriteString("}\n")
+	}
+	return b.String()
 }

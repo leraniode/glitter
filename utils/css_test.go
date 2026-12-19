@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/leraniode/glitter/duets"
 	"github.com/leraniode/glitter/palettes"
 	"github.com/leraniode/glitter/utils"
 )
@@ -44,5 +45,31 @@ func TestTailwindTheme(t *testing.T) {
 	tw := utils.TailwindTheme(palettes.Spectrum.All(), utils.CSSOptions{})
 	if !strings.Contains(tw, "--color-") {
 		t.Error("expected --color- prefix")
+	}
+}
+
+func TestCSSDuets(t *testing.T) {
+	css := utils.CSSDuets(duets.All(), utils.CSSOptions{Format: "oklch"})
+	for _, want := range []string{
+		`:root[data-duet="paragon"] {`,
+		`:root[data-duet="tide"] {`,
+		"--duet-lead: oklch(",
+		"--duet-trail: oklch(",
+	} {
+		if !strings.Contains(css, want) {
+			t.Errorf("expected %q in output", want)
+		}
+	}
+	if n := strings.Count(css, "{"); n != 9 {
+		t.Errorf("expected 9 rules, got %d", n)
+	}
+}
+
+func TestCSSDuetsCustomSelector(t *testing.T) {
+	css := utils.CSSDuets(duets.Products()[:1], utils.CSSOptions{
+		Selector: `[data-theme="%s"]`, Prefix: "--ul-", Format: "hex",
+	})
+	if !strings.HasPrefix(css, `[data-theme="ember"] {`) || !strings.Contains(css, "--ul-lead: #") {
+		t.Errorf("custom selector/prefix not honoured:\n%s", css)
 	}
 }

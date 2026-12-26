@@ -16,8 +16,12 @@ import "github.com/leraniode/wondertone/tone"
 // terms: 132° / 4 = 33° per step, giving three new interior tones with
 // uniform spacing and no crowding.
 //
-// All extension tones share the arc's own recipe (Light 64, Vibrancy 92)
-// so a product assigned any of them reads as "arc," not as a special case.
+// Red and Green share the arc's own recipe (Light 64, Vibrancy 92).
+//
+// Amber, Olive, and Moss keep the arc's Vibrancy but carry more Light. At
+// Light 64 those hues can hold very little colour, so they came out as
+// brown, mustard, and mud beside the rest of the arc. Lifting them to where
+// each hue is naturally bright makes them read as part of the same family.
 var Green = register(tone.New(
 	tone.Light(64), tone.Vibrancy(92), tone.Hue(152), // 190 - 38
 	tone.Moody("clear"), tone.Named("tone.green"),
@@ -29,16 +33,16 @@ var Red = register(tone.New(
 ))
 
 var Amber = register(tone.New(
-	tone.Light(64), tone.Vibrancy(92), tone.Hue(53), // 20 + 33
+	tone.Light(72), tone.Vibrancy(92), tone.Hue(53), // 20 + 33
 	tone.Moody("clear"), tone.Named("tone.amber"),
 ))
 
 var Olive = register(tone.New(
-	tone.Light(64), tone.Vibrancy(92), tone.Hue(86), // 20 + 66
+	tone.Light(84), tone.Vibrancy(92), tone.Hue(86), // 20 + 66
 	tone.Moody("clear"), tone.Named("tone.olive"),
 ))
 
 var Moss = register(tone.New(
-	tone.Light(64), tone.Vibrancy(92), tone.Hue(119), // 20 + 99
+	tone.Light(80), tone.Vibrancy(92), tone.Hue(119), // 20 + 99
 	tone.Moody("clear"), tone.Named("tone.moss"),
 ))

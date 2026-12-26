@@ -37,3 +37,14 @@ func TestGapTonesEvenlySpaced(t *testing.T) {
 		}
 	}
 }
+
+func TestWarmTonesAreNotEarthy(t *testing.T) {
+	// Amber, olive, and moss need more Light than the arc's 64 to read as
+	// orange, gold, and lime. This guards the recipe, not a hand-typed hex.
+	want := map[string]string{"tone.amber": "#eb8842", "tone.olive": "#f6c344", "tone.moss": "#b2cc35"}
+	for name, hex := range want {
+		if got := palettes.Leraniode.MustGet(name).Hex(); got != hex {
+			t.Errorf("%s = %s, want %s", name, got, hex)
+		}
+	}
+}

@@ -1,5 +1,5 @@
 <p align="center">
-    <img width="1024" src="https://raw.githubusercontent.com/leraniode/.github/main/images/leraniode.svg" />
+    <img width="1024" src="https://raw.githubusercontent.com/leraniode/metabox/main/images/leraniode.png" alt="Leraniode" />
 </p>
 
 # Glitter
@@ -139,6 +139,6 @@ Part of [Leraniode](https://github.com/leraniode).
 <p align="center">
     <br/>
     <a href="https://github.com/leraniode">
-        <img src="https://raw.githubusercontent.com/leraniode/.github/main/assets/footer.svg" width="1024" />
+        <img src="https://raw.githubusercontent.com/leraniode/metabox/main/readme/leraniode-footer-3200x560.png" width="1024" alt="Leraniode, deliberate edge of software" />
     </a>
 </p>

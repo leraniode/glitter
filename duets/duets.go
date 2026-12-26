@@ -1,8 +1,8 @@
 // Package duets holds Leraniode's official duets: pairs of neighbouring arc
 // tones that belong together.
 //
-// The arc is a ring of ten tones, one recipe (Light 64, Vibrancy 92), spaced
-// round the hue circle:
+// The arc is a ring of ten tones spaced round the hue circle, all at Vibrancy
+// 92 and Light 64, except amber, olive, and moss, which are lighter:
 //
 //	cyan 190 · blue 228 · indigo 266 · violet 304 · pink 342
 //	red 20 · amber 53 · olive 86 · moss 119 · green 152 · (back to cyan)

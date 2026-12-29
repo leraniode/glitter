@@ -1,11 +1,15 @@
 <p align="center">
-    <img width="1024" src="https://raw.githubusercontent.com/leraniode/metabox/main/images/leraniode.png" alt="Leraniode" />
+    <img width="1024" src="https://raw.githubusercontent.com/leraniode/metabox/main/readme/glitter-header-3200x1280.png" alt="Glitter, by Leraniode. The tones Leraniode is drawn with." />
 </p>
 
 # Glitter
 
 [![written in Go](https://raw.githubusercontent.com/leraniode/metabox/main/badges/go.svg)](./go.mod)
 [![license MIT](https://raw.githubusercontent.com/leraniode/metabox/main/badges/license-mit.svg)](./LICENSE)
+
+[![tests](https://raw.githubusercontent.com/leraniode/glitter/live/tests.svg)](https://github.com/leraniode/glitter/actions/workflows/ci.yml)
+[![version](https://raw.githubusercontent.com/leraniode/glitter/live/version.svg)](https://github.com/leraniode/glitter/releases)
+[![Go reference](https://raw.githubusercontent.com/leraniode/metabox/main/badges/go-reference.svg)](https://pkg.go.dev/github.com/leraniode/glitter)
 
 Official Leraniode tones and palettes gallery, built on [wondertone](https://github.com/leraniode/wondertone).
 
